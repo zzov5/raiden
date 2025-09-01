@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda Rayden</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    /* Cintillo superior */
+    .cintillo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: #222;
+      color: #fff;
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      font-family: 'Arial', sans-serif;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    }
+
+    .titulo {
+      font-size: 1.8em;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    /* Sección Tienda */
+    .tienda {
+      padding: 80px 20px 50px;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 2.5em;
+      color: #FF5722;
+      margin-bottom: 40px;
+    }
+
+    .productos-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .producto {
+      background-color: #ffffff;
+      border-radius: 15px;
+      padding: 15px;
+      width: 220px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .producto:hover {
+      transform: scale(1.05);
+    }
+
+    .producto img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .producto h3 {
+      font-size: 1.2em;
+      margin-bottom: 5px;
+      color: #FF5722;
+    }
+
+    .producto p {
+      margin-bottom: 10px;
+      color: #444;
+    }
+
+    .producto button {
+      background-color: #FF5722;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .producto button:hover {
+      background-color: #F4511E;
+    }
+
+    /* Estilos de carrito */
+    .carrito {
+      margin-top: 50px;
+      background: #FAFAFA;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .carrito ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .carrito li {
+      margin: 8px 0;
+      font-size: 1em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .carrito button {
+      background-color: #FF5722;
+      color: white;
+      padding: 5px 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .carrito button:hover {
+      background-color: #F4511E;
+    }
+	  
+	.boton-redondo {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background-color: #FF5722;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 32px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: transform 0.2s ease;
+  z-index: 1001;
+}
+
+.boton-redondo:hover {
+  transform: scale(1.1);
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Cintillo -->
+  <div class="cintillo">
+    <div class="titulo">Rayden</div>
+  </div>
+
+  <!-- Sección de tienda -->
+  <section class="tienda" id="tienda">
+    <h2>Tienda de Rayden</h2>
+    <div class="productos-container">
+      <!-- Producto 1 -->
+
+  <!-- Producto 1 -->
+  <div class="producto">
+    <img src="tienda/playera.png" alt="Camiseta Rayden">
+    <h3>Camiseta Oficial</h3>
+    <p>€20.00</p>
+    <button onclick="agregarAlCarrito('Camiseta Oficial', 20)">Agregar al carrito</button>
+  </div>
+
+  <!-- Producto 2 -->
+  <div class="producto">
+    <img src="tienda/poster/Captura de pantalla 2025-04-23 222052.png" alt="Póster Rayden">
+    <h3>Póster Firmado</h3>
+    <p>€10.00</p>
+    <button onclick="agregarAlCarrito('Póster Firmado', 10)">Agregar al carrito</button>
+  </div>
+
+  <!-- Producto 3 -->
+  <div class="producto">
+    <img src="tienda/poster/Captura de pantalla 2025-04-23 221830.png" alt="Libro Rayden">
+    <h3>Libro "El taller de los niños interiores"</h3>
+    <p>€15.00</p>
+    <button onclick="agregarAlCarrito('Libro Herido Diario', 15)">Agregar al carrito</button>
+  </div>
+
+  <!-- Producto 4 -->
+  <div class="producto">
+    <img src="tienda/Poster Mockup (1).png" alt="Sudadera Rayden">
+    <h3>Póster Firmado</h3>
+    <p>€35.00</p>
+    <button onclick="agregarAlCarrito('Sudadera Oficial', 35)">Agregar al carrito</button>
+  </div>
+
+  <!-- Producto 5 -->
+  <div class="producto">
+    <img src="tienda/totebag.png" alt="Gorra Rayden">
+    <h3>Tote bag Oficial</h3>
+    <p>€18.00</p>
+    <button onclick="agregarAlCarrito('Gorra Oficial', 18)">Agregar al carrito</button>
+  </div>
+
+  <!-- Producto 6 -->
+  <div class="producto">
+    <img src="tienda/taza3.png" alt="Taza Rayden">
+    <h3>Taza Exclusiva</h3>
+    <p>€12.00</p>
+    <button onclick="agregarAlCarrito('Taza Exclusiva', 12)">Agregar al carrito</button>
+  </div>
+</div>
+
+	  <!-- Botón redondo fijo -->
+<div class="boton-redondo" onclick="accionDelBoton()">
+</div>
+
+
+    <!-- Carrito -->
+    <div class="carrito">
+      <h3>Carrito</h3>
+      <ul id="lista-carrito"></ul>
+      <p><strong>Total: €<span id="total">0</span></strong></p>
+      <button onclick="finalizarPedido()">Finalizar pedido</button>
+    </div>
+  </section>
+
+  <script>
+    let carrito = [];
+    let total = 0;
+
+    function agregarAlCarrito(producto, precio) {
+      const index = carrito.findIndex(item => item.producto === producto);
+      if (index !== -1) {
+        carrito[index].cantidad++;
+        carrito[index].precioTotal = carrito[index].precio * carrito[index].cantidad;
+      } else {
+        carrito.push({ producto, precio, cantidad: 1, precioTotal: precio });
+      }
+      total += precio;
+      actualizarCarrito();
+    }
+
+    function actualizarCarrito() {
+      const lista = document.getElementById('lista-carrito');
+      lista.innerHTML = "";
+      carrito.forEach(item => {
+        const li = document.createElement('li');
+        li.innerHTML = `${item.producto} - €${item.precio} x ${item.cantidad} = €${item.precioTotal.toFixed(2)} 
+                        <button onclick="eliminarDelCarrito('${item.producto}')">Eliminar</button>`;
+        lista.appendChild(li);
+      });
+      document.getElementById('total').textContent = total.toFixed(2);
+    }
+
+    function eliminarDelCarrito(producto) {
+      const index = carrito.findIndex(item => item.producto === producto);
+      if (index !== -1) {
+        total -= carrito[index].precioTotal;
+        carrito.splice(index, 1);
+        actualizarCarrito();
+      }
+    }
+
+    function finalizarPedido() {
+      if (carrito.length === 0) {
+        alert("Tu carrito está vacío.");
+        return;
+      }
+
+      let mensaje = "Hola, quiero realizar el siguiente pedido:\n";
+      carrito.forEach(item => {
+        mensaje += `- ${item.producto} (x${item.cantidad}) €${item.precioTotal.toFixed(2)}\n`;
+      });
+      mensaje += `\nTotal: €${total.toFixed(2)}`;
+
+      const whatsappURL = "https://wa.me/34600000000?text=" + encodeURIComponent(mensaje);
+      window.open(whatsappURL, "_blank");
+    }
+  </script>
+<script>
+  function accionDelBoton() {
+    window.location.href = "general.html";
+  }
+</script>
+
+</body>
+</html>

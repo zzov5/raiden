@@ -1,0 +1,576 @@
+<!DOCTYPE html>  
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+<title>Rayden - Inicio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    .cintillo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: #222;
+      color: #fff;
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      font-family: 'Arial', sans-serif;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .titulo {
+      font-size: 1.8em;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .boton-menu {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background-color: #FF5722;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      box-shadow: 0 0 10px rgba(0,0,0,0.4);
+      z-index: 1001;
+    }
+
+    .boton-menu:hover {
+      transform: scale(1.1);
+    }
+
+    .boton-menu span {
+      font-size: 30px;
+      color: white;
+    }
+
+    .menu {
+      position: fixed;
+      bottom: 100px;
+      right: 30px;
+      background-color: white;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      display: none;
+      flex-direction: column;
+      min-width: 180px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      z-index: 1001;
+    }
+
+    .menu a {
+      padding: 12px 20px;
+      text-decoration: none;
+      color: #333;
+      border-bottom: 1px solid #eee;
+      transition: background 0.3s;
+    }
+
+    .menu a:hover {
+      background-color: #f0f0f0;
+    }
+
+    .menu a:last-child {
+      border-bottom: none;
+    }
+
+    .biografia, .bio-adicional {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 120px 30px 50px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .biografia img, .bio-adicional img {
+      max-width: 100%;
+      width: 300px;
+      border-radius: 15px;
+      margin: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+
+    .bio-derecha {
+      flex: 1;
+      margin: 20px;
+      color: #333;
+    }
+
+    .bio-texto h2 {
+    font-size: 3em;
+    margin-bottom: 15px;
+    color: #FF5722;
+    }
+
+    .bio-texto p {
+      font-size: 1.1em;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .bio-tabla {
+      background-color: #ffffff;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 20px;
+      width: 100%;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .bio-tabla table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .bio-tabla th,
+    .bio-tabla td {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+      font-size: 1em;
+    }
+
+    .bio-tabla th {
+      width: 40%;
+      background-color: #f9f9f9;
+      font-weight: bold;
+    }
+
+    .discografia, .galeria, .giras, .tienda, .faq {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 20px;
+    }
+
+    .discografia h2,
+    .galeria h2,
+    .giras h2,
+    .tienda h2,
+    .faq h2 {
+      font-size: 2.5em;
+      color: #FF5722;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .imagenes-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .imagenes-container img {
+      width: 200px;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.2);
+      margin: 0 auto;
+    }
+
+    .giras img {
+      transition: transform 0.3s;
+    }
+
+    .giras img:hover {
+      transform: scale(1.1);
+    }
+
+    .faq .item {
+      margin-bottom: 15px;
+    }
+
+    .faq button {
+      background-color: #FF5722;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1em;
+    }
+
+    .faq .respuesta {
+      display: none;
+      margin-top: 10px;
+      background: #f1f1f1;
+      padding: 10px;
+      border-radius: 5px;
+    }
+	.tienda {
+  padding: 80px 20px 50px;
+  text-align: center;
+}
+
+h2 {
+  font-size: 2.5em;
+  color: #FF5722;
+  margin-bottom: 40px;
+}
+
+.productos-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+}
+
+.producto {
+  background-color: #f4f4f4;
+  border-radius: 20px; /* Bordes más redondeados */
+  padding: 20px;
+  width: 250px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15); /* Sombra sutil pero profunda */
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transición para escalado y sombra */
+  overflow: hidden; /* Asegura que las imágenes no se salgan del borde */
+}
+
+.producto:hover {
+  transform: translateY(-10px); /* Efecto de desplazamiento suave al pasar el ratón */
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2); /* Sombra más fuerte al hacer hover */
+}
+
+.producto img {
+  width: 100%;
+  height: 200px; /* Fija la altura de la imagen */
+  object-fit: cover; /* Asegura que la imagen se recorte adecuadamente */
+  border-radius: 15px;
+  margin-bottom: 15px;
+  transition: transform 0.3s ease;
+}
+
+.producto img:hover {
+  transform: scale(1.1); /* Aumenta la imagen ligeramente al pasar el ratón */
+}
+
+.producto h3 {
+  font-size: 1.4em;
+  margin-bottom: 10px;
+  color: #333;
+  font-weight: bold;
+}
+
+.producto p {
+  font-size: 1em;
+  color: #777;
+  margin-bottom: 15px;
+}
+
+.producto button {
+  background-color: #FF5722;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.producto button:hover {
+  background-color: #F4511E;
+}
+
+  .imagenes-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .imagenes-container img {
+    max-width: 200px;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+  }
+
+  .imagenes-container img:hover {
+    transform: scale(1.05);
+  }
+
+  /* Estilos del modal */
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+
+  .modal img {
+    max-width: 90%;
+    max-height: 80%;
+    object-fit: contain;
+    border-radius: 15px;
+  }
+
+  .cerrar {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 2em;
+    color: white;
+    cursor: pointer;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+    padding: 5px;
+  }
+
+  .cerrar:hover {
+    background-color: rgba(0, 0, 0, 0.7);
+  }
+</style>
+</head>
+<body>
+
+  <div class="cintillo">
+    <div class="titulo">RAYDEN</div>
+  </div>
+
+  <div class="boton-menu" onclick="toggleMenu()">
+    <span>&nbsp;</span>
+  </div>
+
+  <div class="menu" id="menu">
+    <a href="#biografia">Biografía</a>
+    <a href="#discografia">Discografía</a>
+    <a href="#galeria">Galería</a>
+    <a href="#giras">Giras</a>
+    <a href="#tienda">Tienda</a>
+    <a href="#faq">Preguntas Frecuentes</a>
+  </div>
+
+  <section class="biografia" id="biografia">
+    <img src="Galeria/oficiales/rayden-3.jpg" alt="Rayden">
+    <div class="bio-derecha">
+      <div class="bio-texto">
+        <h2>Biografía</h2>
+       <p class="bio-texto">David Martínez Álvarez es un cantante, productor y escritor español. Nació el 30 de julio de 1985, en Alcalá de Henares, Madrid, España. 
+	      Mejor conocido como Rayden es un artista español que ha destacado por su versatilidad en el mundo de la música, fusionando géneros como el rap, el pop y la poesía urbana. Con una carrera que comenzó en batallas de freestyle, ha evolucionado hasta convertirse en uno de los referentes más influyentes del panorama musical en español. </p>
+		<p> Antes de ser solista, se dio a conocer en agrupaciones musicales como Rap A3Bandas y Crew Cuervos. Entre sus canciones, destacan "Haz de luz", "A mi yo de ayer", "La mujer cactus y la mujer globo" y "Calle de la llorería"</p>
+      </div>
+      <div class="bio-tabla">
+        <table>
+          <tr><th>Nombre real</th><td>David Martínez Álvarez</td></tr>
+          <tr><th>Fecha de nacimiento</th><td>30 de julio de 1985</td></tr>
+          <tr><th>Lugar de nacimiento</th><td>Alcalá de Henares, España</td></tr>
+          <tr><th>Género musical</th><td>Rap, pop, poesía urbana</td></tr>
+          <tr><th>Años activo</th><td>2001 - presente</td></tr>
+          <tr><th>Discográfica</th><td>Warner Music Spain</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+<section class="bio-adicional">
+  <div class="bio-derecha">
+    <div class="bio-texto">
+      <h2>Inicios y ascenso en el freestyle</h2>
+      <p>Rayden comenzó su trayectoria musical como miembro de los grupos A3Bandas y Crew Cuervos. Su reconocimiento internacional llegó en 2006 al coronarse campeón mundial de la Red Bull Batalla de los Gallos, una de las competiciones de freestyle más prestigiosas. Este logro marcó un hito en su carrera, consolidándolo como un referente en el ámbito del rap improvisado.</p>
+
+      <h2>Carrera en solitario y evolución musical</h2>
+      <p>En 2010, Rayden lanzó su primer álbum en solitario, <em>Estaba escrito</em>, bajo el sello BOA Music. Este trabajo fue seguido por <em>Mosaico</em> (2012) y <em>En alma y hueso</em> (2014), álbum que alcanzó el número 7 en las listas de ventas en España y se mantuvo durante 11 semanas entre los 100 discos más vendidos.</p>
+      <p>Posteriormente, emprendió una trilogía conceptual compuesta por <em>Antónimo</em> (2017), <em>Sinónimo</em> (2019) y <em>Homónimo</em> (2021), todos bajo Warner Music. Estos trabajos reflejan una evolución en su estilo, incorporando elementos de pop, rock y poesía, y colaboraciones con artistas como Leiva, Rozalén y Sidecars.</p>
+      <p>En abril de 2023, publicó <em>La victoria imposible</em>, anunciado como su último álbum antes de alejarse temporalmente de la música para centrarse en la escritura.</p>
+
+      <h2>Participación en el Benidorm Fest y compromiso social</h2>
+      <p>En 2022, Rayden fue uno de los 14 artistas seleccionados para el Benidorm Fest, la preselección española para el Festival de Eurovisión, con la canción "Calle de la llorería", obteniendo el cuarto lugar. Además, ha sido reconocido por su activismo social, colaborando con organizaciones como las Naciones Unidas y actuando como embajador de Google contra el discurso de odio.</p>
+
+      <h2 class="bio-texto">Faceta literaria</h2>
+      <p>Paralelamente a su carrera musical, Rayden ha desarrollado una prolífica actividad literaria. Es autor de tres libros de poesía: <em>Herido Diario</em> (2015), <em>TErminAMOs y otros poemas sin terminar</em> (2016) y <em>El mundo es un gato jugando con Australia</em> (2019), obras que han sido bien recibidas por la crítica y el público.</p>
+
+      <h2>Regreso a la música</h2>
+      <p>En marzo de 2023, Rayden anunció su retiro de la música para dedicarse a la escritura. Sin embargo, en marzo de 2025, comunicó su regreso a los escenarios, motivado por su pasión por la música y el deseo de reconectar con su audiencia.</p>
+
+      <h2>Reconocimientos</h2>
+      <p>A lo largo de su carrera, Rayden ha recibido múltiples premios y nominaciones, incluyendo el galardón a Mejor Videoclip por "Matemática de la carne" en los Premios MIN 2015 y una nominación a Mejor Artista Español en los MTV Europe Music Awards del mismo año.</p>
+
+      <h2>Vida personal</h2>
+      <p>Rayden ha hablado en varias entrevistas sobre su vida fuera del escenario. Es una persona muy ligada a su ciudad natal, Alcalá de Henares, donde sigue residiendo. Ha expresado su amor por la lectura, el cine y los paseos al aire libre, que considera fundamentales para mantener el equilibrio emocional. Aunque es reservado con respecto a su vida privada, ha comentado que la paternidad ha sido una de las experiencias más transformadoras de su vida. Asimismo, ha abordado temas como la salud mental desde una perspectiva personal, fomentando el diálogo abierto sobre emociones, ansiedad y vulnerabilidad masculina.</p>
+    </div>
+  </div>
+</section>
+  <section class="discografia" id="discografia">
+    <h2>Discografía</h2>
+    <div class="imagenes-container"> <a href="Estaba escrito.html"><img src="Discos/rayden_estaba-escrito (1).jpg" alt="Disco 1"></a>
+      <a href="mosaico.html"><img src="Discos/rayden_mosaico (1).jpg" alt="Disco 2"></a>
+      <a href="Alma y hueso.html"><img src="Discos/rayden_en-alma-y-hueso.jpg" alt="Disco 3"></a>
+      <a href="Antonimo.html"><img src="Discos/rayden_antonimo.jpg" alt="Disco 4"></a>
+      <a href="Sinonimo.html"><img src="Discos/rayden_sinonimo.jpg" alt="Disco 5"></a>
+      <a href="Hononimo.html"><img src="Discos/rayden_homonimo-portada.jpg" alt="Disco 6"></a>
+      <a href="Alma 22.html"><img src="Discos/rayden_alma-22.jpg" alt="Disco 7"></a>
+      <a href="La victoria imposible.html"><img src="Discos/LaHiguera.jpg" alt="Disco 8"></a>
+    </div>
+  </section>
+
+  <section class="galeria" id="galeria">
+    <h2>Galería</h2>
+    <div class="imagenes-container"> <a href="Galeria/Galeria Oficial.html"><img src="Galeria/oficiales/rayden-9606.jpg" alt="Galería 1"></a>
+      <a href="Galeria Directo.html"><img src="Galeria/Directo/FAT-FESTIVAL-RAYDEN2.jpg" alt="Galería 2"></a>
+    </div>
+  </section>
+
+	<section class="video" id="video">
+  <div style="display: flex; justify-content: center; margin-top: 20px;">
+    <iframe width="800" height="450" 
+       src="https://www.youtube.com/embed/n2qICHoBv48" 
+      title="Rayden - A mi yo de ayer" 
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+      allowfullscreen>
+    </iframe>
+  </div>
+</section>
+
+<section class="giras" id="giras">
+  <h2>Giras</h2>
+  <div class="imagenes-container">
+    <img src="Giras/OIP (5).jpeg" alt="Gira 1" class="imagen" onclick="ampliarImagen(this)">
+    <img src="Giras/OIP (4).jpeg" alt="Gira 2" class="imagen" onclick="ampliarImagen(this)">
+    <img src="Giras/OIP (3).jpeg" alt="Gira 3" class="imagen" onclick="ampliarImagen(this)">
+    <img src="Giras/OIP (2).jpeg" alt="Gira 4" class="imagen" onclick="ampliarImagen(this)">
+    <img src="Giras/OIP (1).jpeg" alt="Gira 5" class="imagen" onclick="ampliarImagen(this)">
+    <img src="Giras/OIP.jpeg" alt="Gira 6" class="imagen" onclick="ampliarImagen(this)">
+    <img src="Giras/rayden.png" alt="Gira 7" class="imagen" onclick="ampliarImagen(this)">
+    <img src="Giras/raydenvictoriaimposible2023.jpg" alt="Gira 8" class="imagen" onclick="ampliarImagen(this)">
+  </div>
+</section>
+
+<!-- Modal para la imagen ampliada -->
+<div id="modal" class="modal" onclick="cerrarModal()">
+  <span class="cerrar" onclick="cerrarModal()">×</span>
+  <img id="imagen-ampliada" alt="Imagen Ampliada">
+</div>
+
+<section class="tienda" id="tienda">
+    <h2>Tienda de Rayden</h2>
+    <div class="productos-container">
+        <!-- Producto 1 -->
+        <div class="producto">
+            <img src="tienda/playera.png" alt="Camiseta Rayden">
+            <h3>Camiseta Oficial</h3>
+            <p>€20.00</p>
+            
+			<a href="compra.html">
+  <button>Comprar</button>
+</a>
+        </div>
+
+        <!-- Producto 2 -->
+        <div class="producto">
+            <img src="tienda/poster/Captura de pantalla 2025-04-23 222052.png" alt="Póster Rayden">
+            <h3>Póster Firmado</h3>
+            <p>€10.00</p>
+            <a href="compra.html">
+  <button>Comprar</button>
+</a>
+        </div>
+
+        <!-- Producto 3 -->
+        <div class="producto">
+            <img src="tienda/poster/Captura de pantalla 2025-04-23 221830.png" alt="Libro Rayden">
+            <h3>Libro "El taller de los niños interiores"</h3>
+            <p>€15.00</p>
+            <a href="compra.html">
+  <button>Comprar</button>
+</a>
+        </div>
+
+        <!-- Producto 4 -->
+        <div class="producto">
+            <img src="tienda/Poster Mockup (1).png" alt="Sudadera Rayden">
+            <h3>Póster Firmado</h3>
+            <p>€35.00</p>
+           <a href="compra.html">
+  <button>Comprar</button>
+</a>
+        </div>
+
+        <!-- Producto 5 -->
+        <div class="producto">
+            <img src="tienda/totebag.png" alt="Gorra Rayden">
+            <h3>Tote bag Oficial</h3>
+            <p>€18.00</p>
+        <a href="compra.html">
+  <button>Comprar</button>
+</a>
+        </div>
+
+        <!-- Producto 6 -->
+        <div class="producto">
+            <img src="tienda/taza3.png" alt="Taza Rayden">
+            <h3>Taza Exclusiva</h3>
+            <p>€12.00</p>
+           <a href="compra.html">
+  <button>Comprar</button>
+</a>
+        </div>
+    </div>
+</section>
+
+
+
+  <section class="faq" id="faq">
+    <h2>Preguntas Frecuentes</h2>
+    <div class="item">
+      <button onclick="toggleRespuesta(this)">¿Cuál es el último álbum de Rayden?</button>
+      <div class="respuesta">Su último álbum es "La Victoria Imposible" lanzado en 2023.</div>
+    </div>
+    <div class="item">
+      <button onclick="toggleRespuesta(this)">¿Dónde puedo comprar entradas para sus conciertos?</button>
+      <div class="respuesta">Puedes comprarlas a través de su sitio oficial o plataformas como Ticketmaster.</div>
+    </div>
+  </section>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('menu');
+      menu.style.display = (menu.style.display === 'flex') ? 'none' : 'flex';
+    }
+
+    function toggleRespuesta(button) {
+      const respuesta = button.nextElementSibling;
+      respuesta.style.display = (respuesta.style.display === 'block') ? 'none' : 'block';
+    }
+  </script>
+	
+	<script>
+  function ampliarImagen(imagen) {
+    var modal = document.getElementById("modal");
+    var imagenAmpliada = document.getElementById("imagen-ampliada");
+    modal.style.display = "flex";
+    imagenAmpliada.src = imagen.src;
+  }
+
+  function cerrarModal() {
+    var modal = document.getElementById("modal");
+    modal.style.display = "none";
+  }
+</script>
+</body>
+</html>

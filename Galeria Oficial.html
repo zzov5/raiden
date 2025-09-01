@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Rayden - Galería Oficial</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    .cintillo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: #222;
+      color: #fff;
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .titulo {
+      font-size: 1.8em;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #FF5722;
+      margin-top: 120px; /* espacio extra desde el banner */
+      margin-bottom: 40px;
+      font-size: 4em;
+    }
+
+    .boton-menu {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background-color: #FF5722;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      box-shadow: 0 0 10px rgba(0,0,0,0.4);
+      z-index: 1001;
+    }
+
+    .boton-menu:hover {
+      transform: scale(1.1);
+    }
+
+    .boton-menu span {
+      font-size: 30px;
+      color: white;
+    }
+
+    .menu {
+      position: fixed;
+      bottom: 100px;
+      right: 30px;
+      background-color: white;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      display: none;
+      flex-direction: column;
+      min-width: 180px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      z-index: 1001;
+    }
+
+    .menu a {
+      padding: 12px 20px;
+      text-decoration: none;
+      color: #333;
+      border-bottom: 1px solid #eee;
+      transition: background 0.3s;
+    }
+
+    .menu a:hover {
+      background-color: #f0f0f0;
+    }
+
+    .menu a:last-child {
+      border-bottom: none;
+    }
+
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    .galeria-grid img {
+      width: 100%;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .galeria-grid img:hover {
+      transform: scale(1.05);
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.9);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      flex-direction: row;
+      padding: 40px 20px;
+      gap: 30px;
+      overflow: hidden;
+    }
+
+    .lightbox img#imagenAmpliada {
+      width: 30%;
+      max-width: 800px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .lightbox .miniaturas {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 80vh;
+      overflow-y: auto;
+      padding-right: 10px;
+      scrollbar-width: none;
+    }
+
+    .lightbox .miniaturas::-webkit-scrollbar {
+      display: none;
+    }
+
+    .lightbox .miniaturas img {
+      width: 90px;
+      height: 65px;
+      object-fit: cover;
+      border-radius: 6px;
+      opacity: 0.6;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .lightbox .miniaturas img:hover,
+    .lightbox .miniaturas img.activa {
+      opacity: 1;
+      border: 2px solid #FF5722;
+    }
+
+    .lightbox .cerrar {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 30px;
+      color: #fff;
+      cursor: pointer;
+    }
+	  .boton-redondo {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background-color: #FF5722;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  box-shadow: 0 0 10px rgba(0,0,0,0.4);
+  z-index: 1001;
+}
+
+.boton-redondo:hover {
+  transform: scale(1.1);
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="cintillo">
+    <div class="titulo">RAYDEN</div>
+  </div>
+
+  <div class="boton-menu" onclick="toggleMenu()">
+    
+  </div>
+
+ <div class="boton-redondo" onclick="accionDelBoton()">
+</div>
+
+  <h1>Oficial</h1>
+
+  <div class="galeria-grid">
+    <!-- las mismas imágenes con rutas relativas -->
+    <img src="Galeria/oficiales/rayden-26.jpg" alt="Foto 1" onclick="abrirLightbox(0)">
+    <img src="Galeria/oficiales/rayden-9784.jpg" alt="Foto 2" onclick="abrirLightbox(1)">
+    <img src="Galeria/oficiales/rayden-2.jpg" alt="Foto 3" onclick="abrirLightbox(2)">
+    <img src="Galeria/oficiales/rayden-9606.jpg" alt="Foto 4" onclick="abrirLightbox(3)">
+    <img src="Galeria/oficiales/rayden-9841.jpg" alt="Foto 5" onclick="abrirLightbox(4)">
+    <img src="Galeria/oficiales/rayden-3.jpg" alt="Foto 6" onclick="abrirLightbox(5)">
+    <img src="Galeria/oficiales/1415796042-Dvid-pa-sus-cosas.jpg" alt="Foto 7" onclick="abrirLightbox(6)">
+    <img src="Galeria/oficiales/Fernando-Taranco-06-scaled.jpg" alt="Foto 8" onclick="abrirLightbox(7)">
+    <img src="Galeria/oficiales/rayden.jpg" alt="Foto 9" onclick="abrirLightbox(8)">
+    <img src="Galeria/oficiales/rayden-4.jpg" alt="Foto 10" onclick="abrirLightbox(9)">
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <div class="cerrar" onclick="cerrarLightbox()">×</div>
+    <img id="imagenAmpliada"  alt="Imagen Ampliada">
+    <div class="miniaturas" id="miniaturas"></div>
+  </div>
+
+<script>
+  let indiceActual = 0;
+
+  function toggleMenu() {
+    const menu = document.getElementById('menu');
+    menu.style.display = (menu.style.display === 'flex') ? 'none' : 'flex';
+  }
+
+  const imagenes = [
+    'Galeria/oficiales/rayden-26.jpg',
+    'Galeria/oficiales/rayden-9784.jpg',
+    'Galeria/oficiales/rayden-2.jpg',
+    'Galeria/oficiales/rayden-9606.jpg',
+    'Galeria/oficiales/rayden-9841.jpg',
+    'Galeria/oficiales/rayden-3.jpg',
+    'Galeria/oficiales/1415796042-Dvid-pa-sus-cosas.jpg',
+    'Galeria/oficiales/Fernando-Taranco-06-scaled.jpg',
+    'Galeria/oficiales/rayden.jpg',
+    'Galeria/oficiales/rayden-4.jpg',
+  ];
+
+  function abrirLightbox(indice) {
+    indiceActual = indice;
+    const lightbox = document.getElementById('lightbox');
+    const imagenAmpliada = document.getElementById('imagenAmpliada');
+    imagenAmpliada.src = imagenes[indice];
+
+    const miniaturas = document.getElementById('miniaturas');
+    miniaturas.innerHTML = '';
+    imagenes.forEach((imagen, i) => {
+      const img = document.createElement('img');
+      img.src = imagen;
+      if (i === indice) img.classList.add('activa');
+      img.onclick = () => abrirLightbox(i);
+      miniaturas.appendChild(img);
+    });
+
+    lightbox.style.display = 'flex';
+  }
+
+  function cerrarLightbox() {
+    const lightbox = document.getElementById('lightbox');
+    lightbox.style.display = 'none';
+  }
+
+  function mostrarImagen(indice) {
+    if (indice < 0 || indice >= imagenes.length) return;
+    abrirLightbox(indice);
+  }
+
+  document.addEventListener('keydown', function(e) {
+    const lightbox = document.getElementById('lightbox');
+    if (lightbox.style.display === 'flex') {
+      if (e.key === 'ArrowRight') {
+        indiceActual = (indiceActual + 1) % imagenes.length;
+        mostrarImagen(indiceActual);
+      } else if (e.key === 'ArrowLeft') {
+        indiceActual = (indiceActual - 1 + imagenes.length) % imagenes.length;
+        mostrarImagen(indiceActual);
+      } else if (e.key === 'Escape') {
+        cerrarLightbox();
+      }
+    }
+  });
+</script>
+	<script>
+  function accionDelBoton() {
+    window.location.href = "general.html";
+  }
+</script>
+</body>
+</html>

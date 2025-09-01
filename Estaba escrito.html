@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Álbum - Estaba Escrito</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+
+    .contenedor-album {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 100px 30px 50px;
+      max-width: 1200px;
+      margin: auto;
+      align-items: flex-start;
+    }
+
+    .album-imagen {
+      flex: 1;
+      max-width: 400px;
+      margin: 20px;
+    }
+
+    .album-imagen img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+
+    .album-info {
+      flex: 1;
+      margin: 20px;
+      color: #333;
+    }
+
+    .album-info h2 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      color: #FF5722;
+    }
+
+    .album-info p {
+      font-size: 1.2em;
+      line-height: 1.6;
+    }
+
+    .tabla-disco {
+      background-color: #ffffff;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 30px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .tabla-disco table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .tabla-disco th,
+    .tabla-disco td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .tabla-disco th {
+      background-color: #f9f9f9;
+      width: 40%;
+    }
+
+    .canciones {
+      margin-bottom: 20px;
+    }
+
+    .canciones ul {
+      list-style: none;
+      padding-left: 20px;
+    }
+
+    .canciones li {
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .enlaces-musicales {
+      margin-top: 20px;
+    }
+
+    .enlaces-musicales a {
+      margin-right: 20px;
+      text-decoration: none;
+      font-size: 2em;
+      color: #FF5722;
+    }
+
+    .enlaces-musicales a:hover {
+      color: #e64a19;
+    }
+	  
+	 
+  .enlaces-musicales a {
+    margin-right: 20px;
+    text-decoration: none;
+    width: 70px;
+    height: 70px;
+    display: inline-block;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: #ffffff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  }
+
+  .enlaces-musicales img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .enlaces-musicales a:hover {
+    background-color: #e64a19;
+  }
+.cintillo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #222;
+  color: #fff;
+  padding: 15px 30px;
+  display: flex;
+  align-items: center;
+  font-family: 'Arial', sans-serif;
+  z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.titulo {
+  font-size: 1.8em;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+	.boton-redondo {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background-color: #FF5722;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 32px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: transform 0.2s ease;
+  z-index: 1001;
+}
+
+.boton-redondo:hover {
+  transform: scale(1.1);
+}
+}
+
+  </style>
+</head>
+<body>
+<div class="cintillo">
+  <div class="titulo">RAYDEN</div>
+</div>
+
+<!-- Botón flotante -->
+<div class="boton-redondo" onclick="accionDelBoton()">
+</div>
+<section class="contenedor-album">
+  <div class="album-imagen">
+    <img src="Discos/rayden_estaba-escrito (1).jpg" alt="Portada del álbum">
+  </div>
+  <div class="album-info">
+    <h2>Estaba Escrito</h2>
+    <p><strong>&nbsp;</strong>Este trabajo refleja su evolución como artista, con un enfoque profundo en temas de superación personal, reflexiones sobre la vida y la complejidad de las relaciones humanas. El disco explora géneros como el rap, el pop alternativo y el indie, fusionando letras poéticas con sonidos modernos que no dejan indiferente a nadie.</p>
+    <p>En "<strong>Estaba Escrito</strong>", Rayden se rodea de colaboraciones de lujo, como la participación de artistas como <strong>Don Patricio</strong>, <strong>Rels B</strong> y <strong>Alfred García</strong>, quienes aportan su sello personal a las canciones. Este disco es un reflejo de la madurez del artista, que se muestra más introspectivo y vulnerable, explorando nuevas facetas sonoras y líricas.</p>
+
+    <div class="tabla-disco">
+      <table>
+        <tr>
+          <th>Artista</th>
+          <td>Rayden</td>
+        </tr>
+        <tr>
+          <th>Fecha de lanzamiento</th>
+          <td>06 de Abril de 2012&nbsp;</td>
+        </tr>
+        <tr>
+          <th>Género</th>
+          <td>Rap / Pop Alternativo / Indie</td>
+        </tr>
+        <tr>
+          <th>Duración</th>
+          <td>50 min</td>
+        </tr>
+        <tr>
+          <th>Discográfica</th>
+          <td>Boa Music&nbsp;</td>
+        </tr>
+        <tr>
+          <th>Colaboraciones</th>
+          <td>El Hermano L, Nach, Seih, Lumier, Isaac,  Ingrid</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="canciones">
+      <h3>Lista de Canciones</h3>
+      <ul>
+        <li>01. Introspección</li>
+        <li>02. L'espirit De L'escalier</li>
+        <li>03. Veintitantos</li>
+        <li>04. Sastre De Sonrisas (Con El Hermano L)</li>
+        <li>05. El Pasajero</li>
+        <li>06. 28800</li>
+
+        <li>07. ¿Por Qué? (Con Nach)</li>
+        <li>08. Mariposas</li>
+        <li>09. Punto Medio (Con Mcklopedia)</li>
+        <li>10. Malvivir Del Nombre</li>
+		<li>11. Imágenes (Con Seih, Lumier E Isaac)</li>
+        <li>12. Extremos Del Querer</li>
+        <li>13. El Síndrome De Otelo</li>
+        <li>14. Álbum De Fotos (Con Ingrid)</li>
+        <!-- Agrega más canciones según el álbum -->
+      </ul>
+    </div>
+<div class="enlaces-musicales">
+  <a href="https://open.spotify.com/intl-es/album/6PQ0uzSF3w24fbL0VhTTDE" target="_blank" title="Escúchalo en Spotify">
+  <img src="Spotify.jpeg" alt="Spotify">
+  </a>
+</div>
+  </div>
+</section>
+<script>
+  function accionDelBoton() {
+    window.location.href = "general.html";
+  }
+</script>
+</body>
+</html>
+

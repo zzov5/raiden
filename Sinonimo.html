@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Álbum - Sinónimo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+
+    .contenedor-album {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 100px 30px 50px;
+      max-width: 1200px;
+      margin: auto;
+      align-items: flex-start;
+    }
+
+    .album-imagen {
+      flex: 1;
+      max-width: 400px;
+      margin: 20px;
+    }
+
+    .album-imagen img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+
+    .album-info {
+      flex: 1;
+      margin: 20px;
+      color: #333;
+    }
+
+    .album-info h2 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      color: #FF5722;
+    }
+
+    .album-info p {
+      font-size: 1.2em;
+      line-height: 1.6;
+    }
+
+    .tabla-disco {
+      background-color: #ffffff;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 30px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .tabla-disco table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .tabla-disco th,
+    .tabla-disco td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .tabla-disco th {
+      background-color: #f9f9f9;
+      width: 40%;
+    }
+
+    .canciones {
+      margin-bottom: 20px;
+    }
+
+    .canciones ul {
+      list-style: none;
+      padding-left: 20px;
+    }
+
+    .canciones li {
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .enlaces-musicales {
+      margin-top: 20px;
+    }
+
+    .enlaces-musicales a {
+      margin-right: 20px;
+      text-decoration: none;
+      font-size: 2em;
+      color: #FF5722;
+    }
+
+    .enlaces-musicales a:hover {
+      color: #e64a19;
+    }
+	  
+    .enlaces-musicales a {
+      margin-right: 20px;
+      text-decoration: none;
+      width: 70px;
+      height: 70px;
+      display: inline-block;
+      border-radius: 50%;
+      overflow: hidden;
+      background-color: #ffffff;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .enlaces-musicales img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .enlaces-musicales a:hover {
+      background-color: #e64a19;
+    }
+
+    .cintillo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: #222;
+      color: #fff;
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      font-family: 'Arial', sans-serif;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .titulo {
+      font-size: 1.8em;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .boton-redondo {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background-color: #FF5722;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 32px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: transform 0.2s ease;
+      z-index: 1001;
+    }
+
+    .boton-redondo:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+<div class="cintillo">
+  <div class="titulo">RAYDEN</div>
+</div>
+
+<!-- Botón flotante -->
+<div class="boton-redondo" onclick="accionDelBoton()">
+</div>
+<section class="contenedor-album">
+  <div class="album-imagen">
+    <img src="Discos/rayden_sinonimo.jpg" alt="Portada del álbum Sinónimo">
+  </div>
+  <div class="album-info">
+    <h2>Sinónimo</h2>
+    <p><strong>&nbsp;</strong> "Sinónimo" es el quinto álbum de estudio de Rayden, lanzado el 18 de enero de 2019 por Warner. Con 14 canciones producidas por el mismo Rayden, el disco cuenta con colaboraciones de artistas como Bely Basarte, Rufus T. Firefly, Andrés Suárez, Iván Ferreiro y Pablo López. "Sinónimo" refleja el crecimiento personal y musical del artista, abordando temas como el amor, la sociedad y las dificultades personales. Entre sus sencillos destacan "Haz De Luz", "Careo", "Caza De Pañuelos" y "Beseiscientosdoce", los cuales han sido bien recibidos por su profunda lírica y sus emocionantes melodías.</p>
+
+    <div class="tabla-disco">
+      <table>
+        <tr>
+          <th>Artista</th>
+          <td>Rayden</td>
+        </tr>
+        <tr>
+          <th>Fecha de lanzamiento</th>
+          <td>18 de Enero de 2019</td>
+        </tr>
+        <tr>
+          <th>Género</th>
+          <td>Rap / Pop / Rock</td>
+        </tr>
+        <tr>
+          <th>Duración</th>
+          <td>50 min</td>
+        </tr>
+        <tr>
+          <th>Discográfica</th>
+          <td>Warner</td>
+        </tr>
+        <tr>
+          <th>Colaboraciones</th>
+          <td>Bely Basarte, Rufus T. Firefly, Andrés Suárez, Iván Ferreiro, Pablo López</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="canciones">
+      <h3>Lista de Canciones</h3>
+      <ul>
+        <li>01. Lo primero, la bondad</li>
+        <li>02. Gargantua</li>
+        <li>03. Haz de luz</li>
+        <li>04. Careo (con Bely Basarte)</li>
+        <li>05. Levedad (con Iván Ferreiro)</li>
+        <li>06. F.D.M.P.P.A.</li>
+        <li>07. Los dioses también sangran</li>
+        <li>08. Caza de pañuelos</li>
+        <li>09. Un solo ser (con Andrés Suárez)</li>
+        <li>10. Mangata (con Andrés Suárez)</li>
+        <li>11. Beseiscientosdoce</li>
+        <li>12. Abrazos impares (con Andrés Suárez)</li>
+        <li>13. Lo segundo, el talento</li>
+      </ul>
+    </div>
+    
+    <!-- Enlace a Spotify -->
+    <div class="enlaces-musicales">
+      <a href="https://open.spotify.com/intl-es/album/0CW2HjPurqSJZTh4Jdfgh7?highlight=spotify:track:0xVOXUryXFWedCo4i8xe0P" target="_blank" title="Escúchalo en Spotify">
+        <img src="Spotify.jpeg" alt="Spotify">
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  function accionDelBoton() {
+    window.location.href = "general.html";
+  }
+</script>
+</body>
+</html>
